@@ -5,8 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>随机显示图片</title>
   <style>
-    html,body{height:100%;margin:0;display:flex;align-items:center;justify-content:center;background:#0f172a}
-    img{max-width:90vw;max-height:90vh;border-radius:10px;cursor:pointer;transition:opacity .2s ease}
+    html,body{
+      height:100%;
+      margin:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:#0f172a;
+    }
+    img{
+      max-width:90vw;
+      max-height:90vh;
+      border-radius:10px;
+    }
   </style>
 </head>
 <body>
@@ -24,23 +35,10 @@
       ];
 
       const img = document.getElementById('display');
+      const url = images[Math.floor(Math.random()*images.length)];
+      img.src = url;
 
-      function showRandom(){
-        const url = images[Math.floor(Math.random()*images.length)];
-        img.style.opacity = '0';
-        setTimeout(()=>{
-          img.src = url;
-          img.style.opacity = '1';
-        }, 160);
-      }
-
-      // 页面加载时先随机一次
-      window.addEventListener('load', showRandom);
-
-      // 点击页面时继续随机
-      document.addEventListener('click', showRandom);
-
-      // 预加载所有图片
+      // 预加载其他图片（可选）
       images.forEach(u=>{ const p=new Image(); p.src=u; });
     })();
   </script>
